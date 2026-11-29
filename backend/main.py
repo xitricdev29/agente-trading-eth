@@ -7,6 +7,7 @@ import asyncio
 import hmac
 import json
 import logging
+from pathlib import Path
 from contextlib import asynccontextmanager
 
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Response
@@ -15,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from agente import __version__
-from agente.config import ORDENES_REALES_HABILITADAS, SIMBOLO, Ajustes, ConfigRiesgo
+from agente.config import ORDENES_REALES_HABILITADAS, RAIZ, SIMBOLO, Ajustes, ConfigRiesgo
 from agente.asesor import ClienteAsesor
 from agente.db import BaseDatos
 from agente.evidencia import recolectar
@@ -29,6 +30,29 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("agente")
 
 
+def crear_asesor(ajustes: Ajustes, db: BaseDatos):
+    """El asesor externo es opcional: si su configuración está incompleta o el certificado no existe,
+    el backend arranca igual, sin asesor, y lo deja registrado."""
+    if not (ajustes.asesor_url and ajustes.asesor_api_key):
+        return None
+    ca = ajustes.asesor_ca
+    if ca:
+        ruta = Path(ca) if Path(ca).is_absolute() else RAIZ / ca
+        if not ruta.exists():
+            msg = f"No existe el certificado del asesor externo: {ca}. Colócalo en backend/{ca} y reinicia el backend."
+            log.warning(msg)
+            db.registrar_error("asesor_externo", "asesor_no_configurado", msg, "el agente funciona sin asesor externo")
+            return None
+        ca = str(ruta)
+    try:
+        return ClienteAsesor(ajustes.asesor_url, ajustes.asesor_api_key, ajustes.asesor_encabezado, ajustes.asesor_prefijo,
+                             ca=ca, formato=ajustes.asesor_formato, modelo=ajustes.asesor_modelo)
+    except Exception as e:
+        db.registrar_error("asesor_externo", "asesor_no_configurado", f"No se pudo crear el cliente del asesor: {type(e).__name__}",
+                           "el agente funciona sin asesor externo")
+        return None
+
+
 def construir(ajustes: Ajustes, mexc=None, llm=None, db=None) -> tuple[FastAPI, Agente]:
     ajustes.validar()
     assert ORDENES_REALES_HABILITADAS is False, "Este proyecto solo opera en modo Paper."
@@ -38,9 +62,7 @@ def construir(ajustes: Ajustes, mexc=None, llm=None, db=None) -> tuple[FastAPI, 
     agente = Agente(db, mexc or ClienteMEXC(), ModeloPredictivo(ajustes.dir_modelo), llm, cfg,
                     politica=ajustes.modo_decision, llm_modelo=ajustes.ollama_modelo,
                     usar_herramientas=ajustes.llm_herramientas,
-                    asesor=(ClienteAsesor(ajustes.asesor_url, ajustes.asesor_api_key, ajustes.asesor_encabezado, ajustes.asesor_prefijo,
-                                  ca=ajustes.asesor_ca, formato=ajustes.asesor_formato, modelo=ajustes.asesor_modelo)
-                            if ajustes.asesor_url and ajustes.asesor_api_key else None))
+                    asesor=crear_asesor(ajustes, db))
 
     @asynccontextmanager
     async def ciclo_de_vida(app):

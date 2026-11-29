@@ -154,3 +154,14 @@ def test_asesor_formato_openai():
                       transporte=httpx.MockTransport(srv))
     texto, _ = a.consultar({"fecha_vela": "2026-11-26", "senal_regla": "comprar"})
     assert texto == "Tendencia bajista; prudencia." and visto["model"] == "m" and visto["messages"][0]["role"] == "system"
+
+
+def test_backend_arranca_aunque_falte_el_certificado_del_asesor(tmp_path):
+    from main import construir
+    aj = Ajustes(backend_api_key="b" * 32, gateway_api_key="g" * 32, db_path=str(tmp_path / "c.db"), intervalo_revision_s=3600,
+                 asesor_url="https://192.168.4.59:8443", asesor_api_key="x" * 20, asesor_ca="certs/no-existe.crt")
+    app, ag = construir(aj, mexc=MEXCFalso(), llm=llm_con_respuesta(respuesta_valida("mantener")))
+    assert ag.asesor is None
+    assert ag.db.filas("SELECT * FROM errores WHERE tipo='asesor_no_configurado'")
+    with TestClient(app) as cli:
+        assert cli.get("/api/salud").json()["asesor_externo_configurado"] is False

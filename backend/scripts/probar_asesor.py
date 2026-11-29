@@ -27,7 +27,12 @@ def main():
     u = urlparse(aj.asesor_url)
     base = f"{u.scheme}://{u.netloc}"
     pref = aj.asesor_prefijo + (" " if aj.asesor_prefijo and not aj.asesor_prefijo.endswith(" ") else "")
-    verificar = aj.asesor_ca or True
+    verificar = True
+    if aj.asesor_ca:
+        ruta = Path(aj.asesor_ca) if Path(aj.asesor_ca).is_absolute() else RAIZ / aj.asesor_ca
+        if not ruta.exists():
+            raise SystemExit(f"Falta el certificado: {ruta}. Pídeselo al profesor y colócalo ahí.")
+        verificar = str(ruta)
     print(f"Servidor: {base} | certificado: {aj.asesor_ca or 'almacén del sistema'}")
     with httpx.Client(timeout=10, verify=verificar, headers={aj.asesor_encabezado: pref + aj.asesor_api_key}) as c:
         for metodo, ruta in RUTAS:
