@@ -28,7 +28,7 @@ Agente que **observa** velas diarias de ETH/USDT en MEXC, **consulta** un modelo
 | Capa | Tecnología | Uso |
 |---|---|---|
 | Interfaz | **React 18.3.1 + TypeScript 5.6.3 + Vite 5.4.11** | Panel: activo, fecha de vela, pronóstico, indicadores, acción propuesta y motivo, estado de riesgo, posición, patrimonio; botones iniciar, pausar y detener |
-| Backend | **Python 3.10+ · FastAPI 0.163 · Uvicorn 0.54** | Coordina el ciclo, carga modelo y escalador, valida entradas y expone la API documentada (`/docs`) |
+| Backend | **Python 3.10+ · FastAPI 0.165 · Uvicorn 0.54** | Coordina el ciclo, carga modelo y escalador, valida entradas y expone la API documentada (`/docs`) |
 | Modelo predictivo | **PyTorch 2.15** | MLP del capítulo 8 (promedio de 3 semillas) que pronostica el rendimiento del día siguiente a partir de 20 rezagos |
 | LLM local | **Ollama 0.40.17** con `llama3.2:3b` (Q4_K_M) | Propone *comprar / mantener / vender* en JSON con esquema fijo; puede consultar **herramientas de solo lectura** antes de decidir; inferencia 100% local, sin nube |
 | Seguridad del LLM | **Gateway FastAPI con API key** | Ollama no tiene autenticación por defecto: el gateway exige `Bearer <clave>` y solo permite `/api/chat`, `/api/tags`, `/api/version`, `/api/show` y `/api/ps` (descargar o borrar modelos queda bloqueado) |
@@ -38,29 +38,28 @@ Agente que **observa** velas diarias de ETH/USDT en MEXC, **consulta** un modelo
 
 ### Versiones de frameworks y librerías
 
-Estas son las versiones exactas con las que pasan las 45 pruebas automatizadas (1 de diciembre de 2026). El frontend queda fijado en `frontend/package-lock.json`.
+Hay dos entornos. En la laptop corre el bot en vivo, con Windows, una RTX 3050 y Ollama. El otro es el entorno de pruebas, donde pasan las 45 pruebas automatizadas. Versiones verificadas el 1 de diciembre de 2026; el frontend queda fijado en `frontend/package-lock.json`.
 
-| Componente | Versión |
-|---|---|
-| Python | 3.13 (mínimo 3.10) |
-| FastAPI | 0.163.2 |
-| Starlette | 1.7.0 |
-| Uvicorn | 0.54.0 |
-| Pydantic | 2.13.5 |
-| HTTPX | 0.28.1 |
-| python-dotenv | 1.2.3 |
-| NumPy | 2.5.3 |
-| PyTorch | 2.15.0 (CPU, solo inferencia) |
-| scikit-learn / joblib | 1.9.1 / 1.6.0 |
-| pytest | 9.1.1 |
-| Node.js | 22 LTS |
-| React / React DOM | 18.3.1 |
-| TypeScript | 5.6.3 |
-| Vite | 5.4.11 |
-| @vitejs/plugin-react | 4.3.4 |
-| Ollama | 0.40.17 |
-| LLM | `llama3.2:3b`, cuantización Q4_K_M |
-| SQLite | 3.53 |
+| Componente | Laptop (operación en vivo) | Entorno de pruebas |
+|---|---|---|
+| FastAPI | **0.165.0** | 0.163.2 |
+| Uvicorn | **0.54.0** | 0.54.0 |
+| Pydantic | **2.14.4** | 2.13.5 |
+| NumPy | **2.5.5** | 2.5.3 |
+| PyTorch | **2.15.0+cpu** (solo inferencia) | 2.15.0+cpu |
+| Starlette | — | 1.7.0 |
+| HTTPX | — | 0.28.1 |
+| python-dotenv | — | 1.2.3 |
+| scikit-learn / joblib | — | 1.9.1 / 1.6.0 |
+| pytest | — | 9.1.1 |
+| Python | 3.10+ | 3.13 |
+| React / React DOM | **18.3.1** | 18.3.1 |
+| TypeScript | **5.6.3** | 5.6.3 |
+| Vite | **5.4.11** | 5.4.11 |
+| @vitejs/plugin-react | **4.3.4** | 4.3.4 |
+| Ollama | **0.40.17** | — |
+| LLM | **`llama3.2:3b`**, cuantización Q4_K_M | — |
+| SQLite | 3 | 3.53 |
 
 ## Arquitectura
 
