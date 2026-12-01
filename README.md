@@ -27,14 +27,40 @@ Agente que **observa** velas diarias de ETH/USDT en MEXC, **consulta** un modelo
 
 | Capa | Tecnología | Uso |
 |---|---|---|
-| Interfaz | **React 18 + TypeScript + Vite 5** | Panel: activo, fecha de vela, pronóstico, indicadores, acción propuesta y motivo, estado de riesgo, posición, patrimonio; botones iniciar, pausar y detener |
-| Backend | **Python 3.10+ · FastAPI · Uvicorn** | Coordina el ciclo, carga modelo y escalador, valida entradas y expone la API documentada (`/docs`) |
-| Modelo predictivo | **PyTorch** | MLP del capítulo 8 (promedio de 3 semillas) que pronostica el rendimiento del día siguiente a partir de 20 rezagos |
-| LLM local | **Ollama** (p. ej. `llama3.2:3b`) | Propone *comprar / mantener / vender* en JSON con esquema fijo; puede consultar **herramientas de solo lectura** antes de decidir; inferencia 100% local, sin nube |
+| Interfaz | **React 18.3.1 + TypeScript 5.6.3 + Vite 5.4.11** | Panel: activo, fecha de vela, pronóstico, indicadores, acción propuesta y motivo, estado de riesgo, posición, patrimonio; botones iniciar, pausar y detener |
+| Backend | **Python 3.10+ · FastAPI 0.163 · Uvicorn 0.54** | Coordina el ciclo, carga modelo y escalador, valida entradas y expone la API documentada (`/docs`) |
+| Modelo predictivo | **PyTorch 2.15** | MLP del capítulo 8 (promedio de 3 semillas) que pronostica el rendimiento del día siguiente a partir de 20 rezagos |
+| LLM local | **Ollama 0.40.17** con `llama3.2:3b` (Q4_K_M) | Propone *comprar / mantener / vender* en JSON con esquema fijo; puede consultar **herramientas de solo lectura** antes de decidir; inferencia 100% local, sin nube |
 | Seguridad del LLM | **Gateway FastAPI con API key** | Ollama no tiene autenticación por defecto: el gateway exige `Bearer <clave>` y solo permite `/api/chat`, `/api/tags`, `/api/version`, `/api/show` y `/api/ps` (descargar o borrar modelos queda bloqueado) |
 | Datos de mercado | **API pública de MEXC** (`/api/v3/klines`, `exchangeInfo`, `ticker/price`) | Solo lectura, sin claves de trading |
-| Persistencia | **SQLite** | Velas procesadas, decisiones, órdenes Paper, patrimonio, errores, ciclos y estado (recuperación tras reinicio); exportación a CSV |
-| Pruebas | **pytest** | Controles de riesgo, motor Paper, validación del LLM, gateway, idempotencia y los 9 escenarios de error |
+| Persistencia | **SQLite 3** | Velas procesadas, decisiones, órdenes Paper, patrimonio, errores, ciclos y estado (recuperación tras reinicio); exportación a CSV |
+| Pruebas | **pytest 9.1** | Controles de riesgo, motor Paper, validación del LLM, gateway, idempotencia y los 9 escenarios de error |
+
+### Versiones de frameworks y librerías
+
+Estas son las versiones exactas con las que pasan las 45 pruebas automatizadas (1 de diciembre de 2026). El frontend queda fijado en `frontend/package-lock.json`.
+
+| Componente | Versión |
+|---|---|
+| Python | 3.13 (mínimo 3.10) |
+| FastAPI | 0.163.2 |
+| Starlette | 1.7.0 |
+| Uvicorn | 0.54.0 |
+| Pydantic | 2.13.5 |
+| HTTPX | 0.28.1 |
+| python-dotenv | 1.2.3 |
+| NumPy | 2.5.3 |
+| PyTorch | 2.15.0 (CPU, solo inferencia) |
+| scikit-learn / joblib | 1.9.1 / 1.6.0 |
+| pytest | 9.1.1 |
+| Node.js | 22 LTS |
+| React / React DOM | 18.3.1 |
+| TypeScript | 5.6.3 |
+| Vite | 5.4.11 |
+| @vitejs/plugin-react | 4.3.4 |
+| Ollama | 0.40.17 |
+| LLM | `llama3.2:3b`, cuantización Q4_K_M |
+| SQLite | 3.53 |
 
 ## Arquitectura
 
