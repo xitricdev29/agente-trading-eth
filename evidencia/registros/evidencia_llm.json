@@ -1,0 +1,35 @@
+{
+  "fecha_utc": "2026-11-24T20:30:11+00:00",
+  "ollama_version": "0.40.17",
+  "modelo": {
+    "nombre": "llama3.2:3b",
+    "digest": "a80c4f17acd55265",
+    "tamano_gb": 2.02,
+    "familia": "llama",
+    "parametros": "3.2B",
+    "cuantizacion": "Q4_K_M"
+  },
+  "inferencia": {
+    "respuesta": "¿En qué puedo ayudarte?",
+    "latencia_total_ms": 323.5,
+    "tiempo_carga_s": 0.005,
+    "tiempo_total_ollama_s": 0.314,
+    "tokens_generados": 8,
+    "tokens_por_segundo": 49.3
+  },
+  "procesador": "mixto (80% en GPU)",
+  "gateway": "127.0.0.1:8100",
+  "ollama": "127.0.0.1",
+  "inferencia_local": true,
+  "prueba_sin_red": null,
+  "hardware": {
+    "sistema": "Windows 11",
+    "arquitectura": "AMD64",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "nucleos_logicos": 16,
+    "ram_gb": 12.6,
+    "gpus": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB"
+    ]
+  }
+}

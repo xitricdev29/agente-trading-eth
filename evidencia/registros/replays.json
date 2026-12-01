@@ -1,0 +1,190 @@
+[
+  {
+    "corrida": "replay-20261119T201821",
+    "modo": "replay",
+    "inicio_ejecucion": "2026-10-20",
+    "fin": "2026-11-18",
+    "ciclos": 30,
+    "costo": 0.0,
+    "deslizamiento": 0.0005,
+    "politicas": {
+      "regla": {
+        "decisiones": 30,
+        "patrimonio_final": 41108.99,
+        "rend_neto_pct": -17.782,
+        "max_drawdown_pct": -21.854,
+        "operaciones": 3,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": 2,
+        "latencia_media_ms": null,
+        "abortado": null
+      },
+      "llm": {
+        "decisiones": 30,
+        "patrimonio_final": 38175.06,
+        "rend_neto_pct": -23.65,
+        "max_drawdown_pct": -25.705,
+        "operaciones": 1,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": 26,
+        "latencia_media_ms": 2302.9,
+        "abortado": null
+      },
+      "comprar_y_mantener": {
+        "decisiones": null,
+        "patrimonio_final": 36861.08,
+        "rend_neto_pct": -26.278,
+        "max_drawdown_pct": -28.487,
+        "operaciones": 1,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": null,
+        "latencia_media_ms": null,
+        "abortado": null
+      }
+    }
+  },
+  {
+    "corrida": "replay-20261119T203515",
+    "modo": "replay",
+    "inicio_ejecucion": "2026-10-20",
+    "fin": "2026-11-18",
+    "ciclos": 30,
+    "costo": 0.0,
+    "deslizamiento": 0.0005,
+    "politicas": {
+      "regla": {
+        "decisiones": 30,
+        "patrimonio_final": 41108.99,
+        "rend_neto_pct": -17.782,
+        "max_drawdown_pct": -21.854,
+        "operaciones": 3,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": 2,
+        "latencia_media_ms": null,
+        "abortado": null
+      },
+      "llm": {
+        "decisiones": 30,
+        "patrimonio_final": 50000.0,
+        "rend_neto_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "operaciones": 0,
+        "win_rate": null,
+        "costos": 0,
+        "acciones_rechazadas": 0,
+        "latencia_media_ms": 2353.8,
+        "abortado": null
+      },
+      "comprar_y_mantener": {
+        "decisiones": null,
+        "patrimonio_final": 36861.08,
+        "rend_neto_pct": -26.278,
+        "max_drawdown_pct": -28.487,
+        "operaciones": 1,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": null,
+        "latencia_media_ms": null,
+        "abortado": null
+      }
+    }
+  },
+  {
+    "corrida": "replay-20261124T203020",
+    "modo": "replay",
+    "inicio_ejecucion": "2026-10-25",
+    "fin": "2026-11-23",
+    "ciclos": 30,
+    "costo": 0.0,
+    "deslizamiento": 0.0005,
+    "politicas": {
+      "regla": {
+        "decisiones": 30,
+        "patrimonio_final": 39586.64,
+        "rend_neto_pct": -20.827,
+        "max_drawdown_pct": -25.269,
+        "operaciones": 5,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": 3,
+        "latencia_media_ms": null,
+        "abortado": null
+      },
+      "llm": {
+        "decisiones": 30,
+        "patrimonio_final": 38828.86,
+        "rend_neto_pct": -22.342,
+        "max_drawdown_pct": -26.699,
+        "operaciones": 7,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": 3,
+        "latencia_media_ms": 3482.3,
+        "abortado": null
+      },
+      "comprar_y_mantener": {
+        "decisiones": null,
+        "patrimonio_final": 36229.75,
+        "rend_neto_pct": -27.54,
+        "max_drawdown_pct": -33.051,
+        "operaciones": 1,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": null,
+        "latencia_media_ms": null,
+        "abortado": null
+      }
+    }
+  },
+  {
+    "corrida": "replay-20261201T194204",
+    "modo": "replay",
+    "inicio_ejecucion": "2026-11-01",
+    "fin": "2026-11-30",
+    "ciclos": 30,
+    "costo": 0.0,
+    "deslizamiento": 0.0005,
+    "politicas": {
+      "regla": {
+        "decisiones": 30,
+        "patrimonio_final": 39643.97,
+        "rend_neto_pct": -20.712,
+        "max_drawdown_pct": -28.084,
+        "operaciones": 6,
+        "win_rate": 0.5,
+        "costos": 0.0,
+        "acciones_rechazadas": 3,
+        "latencia_media_ms": null,
+        "abortado": null
+      },
+      "llm": {
+        "decisiones": 30,
+        "patrimonio_final": 42698.99,
+        "rend_neto_pct": -14.602,
+        "max_drawdown_pct": -22.477,
+        "operaciones": 8,
+        "win_rate": 0.375,
+        "costos": 0.0,
+        "acciones_rechazadas": 2,
+        "latencia_media_ms": 3537.5,
+        "abortado": null
+      },
+      "comprar_y_mantener": {
+        "decisiones": null,
+        "patrimonio_final": 36890.16,
+        "rend_neto_pct": -26.22,
+        "max_drawdown_pct": -33.051,
+        "operaciones": 1,
+        "win_rate": 0.0,
+        "costos": 0.0,
+        "acciones_rechazadas": null,
+        "latencia_media_ms": null,
+        "abortado": null
+      }
+    }
+  }
+]

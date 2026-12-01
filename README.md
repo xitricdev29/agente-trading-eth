@@ -1,6 +1,6 @@
-# Agente de trading ETH/USDT con IA local — v0.3.1
+# Agente de trading ETH/USDT con IA local — v1.0.0
 
-![versión](https://img.shields.io/badge/versión-0.3.1-blue) ![modo](https://img.shields.io/badge/modo-Paper%20(sin%20órdenes%20reales)-orange) ![LLM](https://img.shields.io/badge/LLM-Ollama%20local-black) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
+![versión](https://img.shields.io/badge/versión-1.0.0-blue) ![modo](https://img.shields.io/badge/modo-Paper%20(sin%20órdenes%20reales)-orange) ![LLM](https://img.shields.io/badge/LLM-Ollama%20local-black) ![licencia](https://img.shields.io/badge/licencia-MIT-green)
 
 Agente que **observa** velas diarias de ETH/USDT en MEXC, **consulta** un modelo de deep learning entrenado en la práctica de *Deep Learning para Finanzas*, **pide una propuesta** a un LLM que corre localmente con Ollama, la **valida** con controles de riesgo deterministas y la **ejecuta solo en simulación (Paper)**. Todo queda registrado en SQLite y se muestra en un panel web.
 
@@ -14,7 +14,9 @@ Agente que **observa** velas diarias de ETH/USDT en MEXC, **consulta** un modelo
 
 | Versión | Fecha | Contenido |
 |---|---|---|
-| **0.3.1** | 2026-11-26 | **Modelo entrenado en Colab con GPU Tesla T4** (MLP de 32 neuronas, 3 semillas; `contrato.json → procedencia.valido_t4 = true`). Asesor externo: certificado raíz propio (`ASESOR_EXTERNO_CA`, sin instalarlo en Windows), formato OpenAI opcional y `scripts/probar_asesor.py` para detectar la API. 44 pruebas. |
+| **1.0.0** | 2026-12-01 | **Entrega final.** Evidencia de Ollama local (RTX 3050, 80% en GPU) con **prueba sin red válida**, 229 revisiones del ciclo programado con 5 decisiones en vivo y 2 incidentes reales de conexión gestionados, replay final de 30 velas y registros exportados en `evidencia/`. Informe en [`docs/INFORME.md`](docs/INFORME.md). 45 pruebas. |
+| 0.3.2 | 2026-11-28 | El backend arranca aunque falte el certificado del asesor externo. |
+| 0.3.1 | 2026-11-26 | **Modelo entrenado en Colab con GPU Tesla T4** (MLP de 32 neuronas, 3 semillas; `contrato.json → procedencia.valido_t4 = true`). Asesor externo: certificado raíz propio (`ASESOR_EXTERNO_CA`, sin instalarlo en Windows), formato OpenAI opcional y `scripts/probar_asesor.py` para detectar la API. 44 pruebas. |
 | 0.3.0 | 2026-11-26 | **Asesor externo opcional** (agente de apoyo proporcionado por el profesor): su clave vive solo en `.env`, su opinión llega al LLM local como *dato* (nunca como instrucción) y su falla no detiene el ciclo. Informe del agente en `docs/INFORME.md`. 43 pruebas. |
 | 0.2.0 | 2026-11-24 | **Herramientas de solo lectura para el LLM** (velas recientes, historial de decisiones, límites de riesgo) con lista blanca, máximo de 3 llamadas y registro por decisión. **Evidencia de Ollama local** (versión, modelo, cuantización, CPU/GPU, RAM, latencia y prueba sin red). **Bitácora del ciclo programado** (tabla `ciclos`). **Exportación de registros** a CSV desde la UI. Scripts `evidencia_ollama.py`, `exportar_registros.py` y `generar_informe.py`. 41 pruebas. |
 | 0.1.2 | 2026-11-19 | Instrucciones del LLM sin doble negación: campo `situacion` en lenguaje claro (EN EFECTIVO / CON POSICIÓN y sus dos opciones) y guía de decisión explícita. El JSON pide la justificación **antes** de la acción para que el modelo razone antes de elegir. Corrige que `llama3.2:3b` interpretara "sin posición" como "no se puede comprar" y se quedara 30 de 30 velas en efectivo. 35 pruebas. |
@@ -68,7 +70,7 @@ agente-trading-eth/
 │   ├── config/riesgo.json # límites de riesgo (el LLM no puede modificarlos)
 │   ├── modelo/            # contrato.json + pesos versionados del modelo
 │   ├── scripts/           # exportar_modelo, evidencia_ollama, exportar_registros, generar_informe
-│   ├── tests/             # 44 pruebas automatizadas
+│   ├── tests/             # 45 pruebas automatizadas
 │   ├── gateway.py         # gateway con API key para Ollama
 │   ├── main.py            # API FastAPI
 │   ├── requirements.txt
@@ -136,6 +138,17 @@ pytest -q
 | **Ejecutar replay** | Repite las últimas N velas cerradas (mínimo 20) con una cartera separada, **etiquetadas como replay**. Compara *agente con LLM*, *modelo sin LLM* y *comprar y mantener* con el mismo periodo y costos. |
 
 La frecuencia del modelo es diaria: el agente **no acelera artificialmente** las observaciones. Para demostrar 20 o más ciclos se usa el replay, que está etiquetado y separado de la operación en vivo.
+
+## Resultados (entrega final)
+
+| | |
+|---|---|
+| LLM local | `llama3.2:3b` Q4_K_M en Ollama 0.40.17 · RTX 3050 Laptop (80% en GPU) · **funciona sin internet** |
+| Operación en vivo | 229 revisiones programadas, 5 decisiones, 3 órdenes Paper; 50,000 → 47,883.80 USDT (−4.2%) vs ETH −6.3% |
+| Replay final (30 velas, nov 2026) | Agente con LLM −14.60% · regla sin LLM −20.71% · comprar y mantener −26.22% |
+| Conclusión | El LLM no aporta un valor predictivo confiable (resultados inestables entre periodos y justificaciones incoherentes); el valor del sistema está en sus controles |
+
+Detalle en [`docs/INFORME.md`](docs/INFORME.md).
 
 ## Herramientas del LLM (permisos definidos)
 
@@ -244,11 +257,11 @@ python scripts/exportar_modelo.py --drive /ruta/a/DL_Finanzas_ETHUSDT --salida m
 - [x] Herramientas de solo lectura para el LLM con lista blanca y registro
 - [x] Evidencia de Ollama local (botón en la UI y `scripts/evidencia_ollama.py`)
 - [x] Bitácora del ciclo programado y exportación de registros a CSV
-- [ ] Ejecutar `evidencia_ollama.py` (normal y `--sin-red`) en el equipo de demostración y subir `evidencia/`
-- [ ] Operación en vivo varios días (ciclo programado) + replay ≥ 20 velas con el LLM real
+- [x] Evidencia de Ollama (normal y `--sin-red`) en `evidencia/`
+- [x] Operación en vivo con ciclo programado (24 nov – 1 dic) + replay de 30 velas con el LLM real
 - [x] Asesor externo opcional, integrado como dato y con pruebas
-- [ ] Configurar `ASESOR_EXTERNO_URL` con la URL que indique el profesor
-- [ ] Completar `docs/INFORME.md` con las cifras finales (`docs/RESULTADOS.md`)
+- [ ] Activar el asesor externo en la red de la escuela (requiere su certificado raíz)
+- [x] Informe final en `docs/INFORME.md` y tablas en `docs/RESULTADOS.md`
 
 ## Licencia
 

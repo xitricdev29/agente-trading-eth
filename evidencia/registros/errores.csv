@@ -1,0 +1,9 @@
+﻿id,creado_en,etapa,tipo,mensaje,accion
+1,2026-11-19T20:17:58+00:00,control,cambio_estado,detenido → en_marcha: usuario pulsó iniciar,registrado
+2,2026-11-24T20:30:00+00:00,control,cambio_estado,en_marcha → en_marcha: usuario pulsó iniciar,registrado
+3,2026-11-25T19:10:06+00:00,ciclo_vivo,mexc_sin_respuesta,MEXC sin respuesta en /api/v3/klines tras 4 intentos ([Errno 11001] getaddrinfo failed). Se pausan nuevas decisiones hasta que el servicio responda.,se pausan nuevas decisiones
+4,2026-11-25T19:10:08+00:00,control,cambio_estado,en_marcha → pausado: mexc_sin_respuesta: MEXC sin respuesta en /api/v3/klines tras 4 intentos ([Errno 11001] getaddrinfo failed). Se pausan nuevas decisiones hasta que el servicio responda.,registrado
+5,2026-11-29T04:16:38+00:00,control,cambio_estado,pausado → en_marcha: usuario pulsó iniciar,registrado
+6,2026-11-30T18:31:19+00:00,ciclo_vivo,mexc_sin_respuesta,MEXC sin respuesta en /api/v3/klines tras 4 intentos ([Errno 11001] getaddrinfo failed). Se pausan nuevas decisiones hasta que el servicio responda.,se pausan nuevas decisiones
+7,2026-11-30T18:31:19+00:00,control,cambio_estado,en_marcha → pausado: mexc_sin_respuesta: MEXC sin respuesta en /api/v3/klines tras 4 intentos ([Errno 11001] getaddrinfo failed). Se pausan nuevas decisiones hasta que el servicio responda.,registrado
+8,2026-12-01T19:38:46+00:00,control,cambio_estado,pausado → en_marcha: usuario pulsó iniciar,registrado
