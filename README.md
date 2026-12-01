@@ -150,6 +150,22 @@ La frecuencia del modelo es diaria: el agente **no acelera artificialmente** las
 
 Detalle en [`docs/INFORME.md`](docs/INFORME.md).
 
+## Capturas de la interfaz
+
+Capturas tomadas el 1 de diciembre de 2026 en `http://127.0.0.1:5173`, con el bot en marcha en modo Paper. El encabezado muestra `v0.3.2` porque esa era la versión del backend que estaba corriendo. La v1.0.0 solo agrega la documentación y la evidencia final.
+
+**1. Panel principal:** estado, controles, pronóstico, indicadores, acción propuesta, riesgo, posición y LLM local.
+![Panel principal](docs/capturas/01_panel.png)
+
+**2. Patrimonio en vivo y decisiones:** cada decisión con su justificación y las herramientas consultadas.
+![Patrimonio y decisiones](docs/capturas/02_patrimonio_decisiones.png)
+
+**3. Replay y comparación:** las tres estrategias con los mismos costos y el mismo periodo.
+![Replay](docs/capturas/03_replay.png)
+
+**4. Bitácora de eventos y errores:** las dos caídas reales de conexión con MEXC y la pausa automática.
+![Bitácora](docs/capturas/04_bitacora.png)
+
 ## Herramientas del LLM (permisos definidos)
 
 Antes de decidir, el LLM puede llamar estas herramientas. **Todas son de solo lectura** y solo ven datos disponibles al cierre de la vela actual:

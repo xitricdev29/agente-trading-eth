@@ -146,6 +146,11 @@ Su aporte claro es la **explicación en lenguaje natural** y la **trazabilidad**
   - evaluar el filtro SMA20 como control de riesgo.
 
 ## Anexos
+- **Capturas de la interfaz** (1 de diciembre de 2026, bot en marcha):
+  - ![Panel principal](capturas/01_panel.png)
+  - ![Patrimonio y decisiones](capturas/02_patrimonio_decisiones.png)
+  - ![Replay](capturas/03_replay.png)
+  - ![Bitácora](capturas/04_bitacora.png)
 - **Instrucciones de ejecución:** [README](../README.md).
 - **Tablas generadas:** [`RESULTADOS.md`](RESULTADOS.md).
 - **Evidencia:** `evidencia/ollama_*.json` (normal y sin red) y `evidencia/registros/*.csv`, con velas, decisiones, órdenes, patrimonio, errores y ciclos.
